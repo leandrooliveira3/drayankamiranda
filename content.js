@@ -12,6 +12,7 @@ function mountSite({profile,services,photos}){
  document.querySelectorAll('.bio>div:last-child p').forEach((p,i)=>p.textContent=profile[i+5]);
  cases.splice(0,cases.length,...photos);index=Math.min(index,cases.length-1);slide(0);
  document.querySelectorAll('.arrow').forEach(b=>b.hidden=photos.length<2);
+ updateServices(services.map(s=>s.name));
  const list=one('.list'),buttons=one('.topics');list.replaceChildren();buttons.replaceChildren();
  function show(i){
   const item=services[i],box=el('reading');

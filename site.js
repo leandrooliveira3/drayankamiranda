@@ -91,8 +91,15 @@ slots();summary();
 const zoom=el('zoom');
 el('case').onclick=()=>zoom.showModal();
 zoom.onclick=e=>{if(e.target.tagName!=='IMG')zoom.close()};
+function updateServices(names){
+ const input=el('service'),previous=input.value;
+ input.replaceChildren(new Option('Selecione um procedimento','',true,true),...names.map(n=>new Option(n,n)),new Option('Ainda não sei, quero uma avaliação','__avaliacao__'));
+ if([...input.options].some(o=>o.value===previous))input.value=previous;
+}
 function contact(date,time){
- const msg='Olá, Dra. Yanka! Vim pelo site e gostaria de agendar uma avaliação de harmonização facial'+(el('city').value?' em '+el('city').value:'')+'. Minha preferência é '+date+' às '+time+' (horário de Brasília). Poderia confirmar a disponibilidade?';
+ const choice=el('service').value;
+ const reason=choice==='__avaliacao__'?'Ainda não sei qual procedimento escolher e gostaria de orientação.':'Tenho interesse em '+choice+'.';
+ const msg='Olá, Dra. Yanka! Vim pelo site e gostaria de agendar uma avaliação'+(el('city').value?' em '+el('city').value:'')+'. '+reason+' Minha preferência é '+date+' às '+time+' (horário de Brasília). Poderia confirmar a disponibilidade?';
  return 'https://wa.me/5531987403121?text='+encodeURIComponent(msg);
 }
 el('agenda').onsubmit=e=>{
@@ -239,6 +246,7 @@ const topics=[
     ]
   ]
 ];
+updateServices(topics.map(t=>t[0]));
 const tabs=[...document.querySelectorAll('.topics button')];
 function guide(i){
  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
