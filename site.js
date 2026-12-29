@@ -127,14 +127,14 @@ function slide(step){
  index=(index+step+cases.length)%cases.length;
  const [file,title,sub,desc,post]=cases[index];
  const name=title+' '+sub;
- el('caseName').innerHTML=title+'<br><i>'+sub+'</i>';
+ el('caseName').replaceChildren(title,document.createElement('br'),Object.assign(document.createElement('i'),{textContent:sub}));
  el('counter').textContent=pad(index+1)+' / '+pad(cases.length);
  el('caseText').textContent=desc;
- el('source').href='https://www.instagram.com/drayankamiranda/p/'+post+'/';
+ el('source').hidden=!post;el('source').href='https://www.instagram.com/drayankamiranda/p/'+post+'/';
  el('case').setAttribute('aria-label','Ampliar: '+name);
  zoom.setAttribute('aria-label',name);
  document.querySelectorAll('#case img,#zoom img').forEach(img=>{
-  img.classList.add('busy');img.onload=img.onerror=()=>img.classList.remove('busy');img.src='assets/'+file+'.jpg';img.alt='Antes e depois — '+name;if(img.complete)img.classList.remove('busy');
+  img.classList.add('busy');img.onload=img.onerror=()=>img.classList.remove('busy');img.src=imgSrc(file);img.alt='Antes e depois — '+name;if(img.complete)img.classList.remove('busy');
  });
 }
 slide(0);

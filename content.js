@@ -1,0 +1,33 @@
+function mountSite({profile,services,photos}){
+ const one=s=>document.querySelector(s);
+ function node(tag,value){const n=document.createElement(tag);n.textContent=value;return n}
+ document.querySelectorAll('.brand span').forEach(span=>span.replaceChildren(profile[0],node('small',profile[1])));
+ one('.bio h2').textContent=profile[0];one('.bio .tag').textContent=profile[1];
+ one('.register').textContent=one('.signature p').textContent=profile[2];
+ one('.hero img').src=imgSrc(profile[3]);one('.hero img').alt=profile[0];
+ one('.hero p').textContent=profile[4];
+ document.querySelectorAll('.bio>div:last-child p').forEach((p,i)=>p.textContent=profile[i+5]);
+ cases.splice(0,cases.length,...photos);index=0;slide(0);
+ document.querySelectorAll('.arrow').forEach(b=>b.hidden=photos.length<2);
+ const list=one('.list'),buttons=one('.topics');list.replaceChildren();buttons.replaceChildren();
+ function show(i){
+  const item=services[i],box=el('reading');
+  [...buttons.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  const folio=node('div',pad(i+1)+' / '+pad(services.length)+' · '+item.name);folio.className='folio';
+  box.replaceChildren(folio,node('h3',item.q),node('p',item.intro));
+  for(const [q,a] of item.faq){const d=document.createElement('details');d.append(node('summary',q),node('p',a));box.append(d)}
+  if(item.refs.length){
+   const refs=document.createElement('details');refs.className='bibliography';refs.append(node('summary','Referências'));
+   for(const [title,url] of item.refs){if(!/^https:\/\//.test(url))continue;const a=node('a',title+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';refs.append(a)}
+   box.append(refs);
+  }
+ }
+ services.forEach((item,i)=>{
+  const d=document.createElement('details'),s=document.createElement('summary'),a=node('a','Entender o procedimento ↓');
+  a.href='#guia';a.className='line';a.onclick=()=>show(i);
+  s.append(node('small',pad(i+1)),item.name);d.append(s,node('p',item.summary),a);list.append(d);
+  const button=node('button',item.name);button.onclick=()=>show(i);buttons.append(button);
+ });
+ show(0);
+}
+getSite().then(data=>{if(data.content)mountSite(data.content)}).catch(()=>console.warn('Exibindo versão local do site.'));
