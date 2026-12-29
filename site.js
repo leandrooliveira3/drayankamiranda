@@ -245,7 +245,7 @@ function guide(i){
  const [name,question,intro,faq,answer,time,before,after,sources]=topics[i];
  const row=(q,a)=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>';
  el('reading').innerHTML='<div class="folio">'+pad(i+1)+' / 05 &nbsp; · &nbsp; '+name+'</div><h3>'+question+'</h3><p>'+intro+'</p>'+
- row(faq,answer)+row('Quando vou perceber a diferença?',time)+row('Antes da sessão',before)+row('Depois da sessão',after)+
+ row(faq,answer)+row('Quando vou perceber a diferença?',time)+row('Cuidados com o procedimento','<strong>Antes da sessão</strong><br>'+before+'</p><p><strong>Depois da sessão</strong><br>'+after)+
  '<details class="bibliography"><summary>Referências</summary>'+sources.map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+refs[k][1]+'">'+refs[k][0]+' ↗</a>').join('')+'</details>';
 }
 tabs.forEach((b,i)=>{b.textContent=topics[i][0];b.onclick=()=>guide(i)});

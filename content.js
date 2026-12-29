@@ -18,7 +18,19 @@ function mountSite({profile,services,photos}){
   [...buttons.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
   const folio=node('div',pad(i+1)+' / '+pad(services.length)+' · '+item.name);folio.className='folio';
   box.replaceChildren(folio,node('h3',item.q),node('p',item.intro));
-  for(const [q,a] of item.faq){const d=document.createElement('details');d.append(node('summary',q),node('p',a));box.append(d)}
+  for(let j=0;j<item.faq.length;j++){
+   const [q,a]=item.faq[j],d=document.createElement('details');
+   if(q==='Antes da sessão' && item.faq[j+1]?.[0]==='Depois da sessão'){
+    d.append(node('summary','Cuidados com o procedimento'));
+    for(const [label,text] of item.faq.slice(j,j+2)){
+     const p=document.createElement('p');
+     p.append(node('strong',label),document.createElement('br'),text);
+     d.append(p);
+    }
+    j++;
+   }else d.append(node('summary',q),node('p',a));
+   box.append(d);
+  }
   if(item.refs.length){
    const refs=document.createElement('details');refs.className='bibliography';refs.append(node('summary','Referências'));
    for(const [title,url] of item.refs){if(!/^https:\/\//.test(url))continue;const a=node('a',title+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';refs.append(a)}
