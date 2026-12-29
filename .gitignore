@@ -3,3 +3,6 @@
 .vercel/
 node_modules/
 .next/
+
+/assets/*
+!/assets/yanka.jpg

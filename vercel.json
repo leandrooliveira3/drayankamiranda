@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    {
+      "source": "/assets/labios.jpg",
+      "destination": "https://drayankamiranda-galeria.vercel.app/labios.jpg"
+    },
+    {
+      "source": "/assets/marionete.jpg",
+      "destination": "https://drayankamiranda-galeria.vercel.app/marionete.jpg"
+    },
+    {
+      "source": "/assets/masculino.jpg",
+      "destination": "https://drayankamiranda-galeria.vercel.app/masculino.jpg"
+    },
+    {
+      "source": "/assets/mento.jpg",
+      "destination": "https://drayankamiranda-galeria.vercel.app/mento.jpg"
+    },
+    {
+      "source": "/assets/sulco.jpg",
+      "destination": "https://drayankamiranda-galeria.vercel.app/sulco.jpg"
+    },
+    {
+      "source": "/assets/testa.jpg",
+      "destination": "https://drayankamiranda-galeria.vercel.app/testa.jpg"
+    }
+  ]
+}
