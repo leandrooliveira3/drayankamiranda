@@ -121,23 +121,19 @@ toggle.onclick=()=>menu(!el('nav').classList.contains('open'));
 document.querySelectorAll('header a').forEach(a=>a.onclick=()=>menu(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('nav').classList.contains('open')){menu(false);toggle.focus()}});
 
-const cases=[
- ['labios','Preenchimento','labial','O objetivo foi definir o desenho dos lábios, respeitando a proporção entre o lábio superior e o inferior.','DdmuE2wx9Uf'],
- ['testa','Toxina','botulínica','Neste caso, a paciente queria suavizar as marcas de expressão da testa antes do casamento.','DXfE7GekbSS'],
- ['mento','Contorno','do perfil','O planejamento considerou a projeção do queixo em relação aos lábios e à ponta do nariz.','DY0KdrykSsY'],
- ['sulco','Sulco','nasogeniano','Preenchimento com ácido hialurônico para suavizar o sulco que vai da lateral do nariz ao canto da boca.','DZny4zMETz-'],
- ['masculino','Linhas de','expressão','Aplicação de toxina botulínica para suavizar as linhas de expressão em um rosto masculino.','DVzKEioES7u'],
- ['marionete','Linhas de','marionete','Preenchimento com ácido hialurônico na região abaixo dos cantos da boca.','DU_hkOUkZz8']
-];
+const cases=[];
 let index=0;
 function slide(step){
+ if(!cases.length)return;
  index=(index+step+cases.length)%cases.length;
  const [file,title,sub,desc,post]=cases[index];
  const name=title+' '+sub;
  el('caseName').replaceChildren(title,document.createElement('br'),Object.assign(document.createElement('i'),{textContent:sub}));
  el('counter').textContent=pad(index+1)+' / '+pad(cases.length);
  el('caseText').textContent=desc;
- el('source').hidden=!post;el('source').href='https://www.instagram.com/drayankamiranda/p/'+post+'/';
+ el('source').hidden=!post;
+ if(post)el('source').href='https://www.instagram.com/'+(post.startsWith('reel/')?post:'p/'+post)+'/';
+ else el('source').removeAttribute('href');
  el('case').setAttribute('aria-label','Ampliar: '+name);
  zoom.setAttribute('aria-label',name);
  document.querySelectorAll('#case img,#zoom img').forEach(img=>{
