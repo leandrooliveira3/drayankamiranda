@@ -1,4 +1,7 @@
 function mountSite({profile,services,photos}){
+ const current=document.querySelector('.topics [aria-pressed=true]')?.textContent;
+ const expanded=[...document.querySelectorAll('#reading details')].map(d=>d.open);
+ const opened=[...document.querySelectorAll('.list details')].map(d=>d.open);
  const one=s=>document.querySelector(s);
  function node(tag,value){const n=document.createElement(tag);n.textContent=value;return n}
  document.querySelectorAll('.brand span').forEach(span=>span.replaceChildren(profile[0],node('small',profile[1])));
@@ -7,7 +10,7 @@ function mountSite({profile,services,photos}){
  one('.hero img').src=imgSrc(profile[3]);one('.hero img').alt=profile[0];
  one('.hero p').textContent=profile[4];
  document.querySelectorAll('.bio>div:last-child p').forEach((p,i)=>p.textContent=profile[i+5]);
- cases.splice(0,cases.length,...photos);index=0;slide(0);
+ cases.splice(0,cases.length,...photos);index=Math.min(index,cases.length-1);slide(0);
  document.querySelectorAll('.arrow').forEach(b=>b.hidden=photos.length<2);
  const list=one('.list'),buttons=one('.topics');list.replaceChildren();buttons.replaceChildren();
  function show(i){
@@ -25,9 +28,11 @@ function mountSite({profile,services,photos}){
  services.forEach((item,i)=>{
   const d=document.createElement('details'),s=document.createElement('summary'),a=node('a','Entender o procedimento ↓');
   a.href='#guia';a.className='line';a.onclick=()=>show(i);
-  s.append(node('small',pad(i+1)),item.name);d.append(s,node('p',item.summary),a);list.append(d);
+  s.append(node('small',pad(i+1)),item.name);d.append(s,node('p',item.summary),a);d.open=!!opened[i];list.append(d);
   const button=node('button',item.name);button.onclick=()=>show(i);buttons.append(button);
  });
- show(0);
+ const active=services.findIndex(x=>x.name===current);
+ show(Math.max(0,active));
+ if(active>=0)document.querySelectorAll("#reading details").forEach((d,i)=>d.open=!!expanded[i]);
 }
 getSite().then(data=>{if(data.content)mountSite(data.content)}).catch(()=>console.warn('Exibindo versão local do site.'));
