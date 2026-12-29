@@ -163,44 +163,89 @@ const refs=[
  ['American Academy of Dermatology','https://www.aad.org/public/cosmetic/scars-stretch-marks/microneedling-fade-scars'],
  ['FDA','https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices']
 ];
-const urgent='Após preenchimento, dor intensa ou fora do esperado, pele esbranquiçada ou arroxeada em padrão irregular ou alterações da visão exigem atendimento de emergência imediato.';
 const topics=[
- ['Toxina botulínica','As linhas aparecem quando você sorri ou levanta as sobrancelhas?',
- 'A toxina botulínica reduz por um tempo a força de contração de músculos escolhidos na avaliação. Isso pode suavizar linhas da testa, entre as sobrancelhas e ao redor dos olhos. Botox® é uma das marcas.',
- 'Vou continuar me expressando?','O grau de movimento depende dos pontos tratados e da dose. Na avaliação, mostre quais expressões quer preservar. Linhas que já aparecem com o rosto em repouso podem continuar visíveis.',
- 'O efeito aparece aos poucos nos primeiros dias e costuma durar cerca de três a quatro meses. A duração varia de pessoa para pessoa.',
- 'Em geral, você pode retomar as atividades leves no mesmo dia. Evite esfregar os pontos tratados. Se já fez aplicações, leve a data e o nome do produto, se souber.',
- 'Dificuldade para engolir, falar ou respirar após a aplicação exige atendimento de emergência imediato.',[0,1]],
- ['Preenchimento facial','Quer entender o que muda o contorno do seu rosto?',
- 'O ácido hialurônico é um gel que pode repor volume, dar projeção ao queixo ou suavizar alguns sulcos. A avaliação considera o rosto de frente, de perfil e em movimento.',
- 'Qual é a diferença para a toxina?','O preenchimento muda o volume ou o contorno da região. A toxina atua no movimento dos músculos. Por isso, duas linhas parecidas podem pedir cuidados diferentes.',
- 'Com ácido hialurônico, a mudança costuma ser visível logo após a aplicação. O inchaço pode alterar o contorno inicial. A revisão ajuda a avaliar o resultado depois que a região se acomoda.',
- 'Se já fez preenchimento, informe onde, quando e com qual produto. Depois da aplicação, deixe exercícios intensos para o dia seguinte e só massageie se receber essa orientação.',urgent,[2,3,4]],
- ['Preenchimento labial','Você quer mais definição, mais volume ou um pouco de cada?',
- 'Nos lábios, o ácido hialurônico pode destacar o contorno ou ajustar o volume. O planejamento considera o formato da boca e como os lábios se movimentam quando você fala e sorri.',
- 'Posso priorizar o desenho dos lábios?','Sim. Você pode pedir que o foco seja o contorno. Como o gel também ocupa espaço, converse sobre quanto volume gostaria de acrescentar e o que faz questão de preservar.',
- 'A mudança é visível logo após a aplicação, mas o inchaço dos primeiros dias pode deixar os lábios maiores do que ficarão depois. A revisão é o momento de comparar o resultado com o plano inicial.',
- 'Avise se já teve herpes labial ou se há alguma ferida na região. Depois da aplicação, evite apertar ou massagear os lábios por conta própria.',urgent,[2,3,4]],
- ['Bioestimuladores','Percebeu uma mudança gradual na firmeza da pele?',
- 'O colágeno é uma proteína que dá sustentação à pele. Alguns produtos injetáveis, como o ácido poli-L-láctico, estimulam o próprio organismo a produzir mais colágeno ao longo do tempo.',
- 'É a mesma coisa que preencher?','O gel de ácido hialurônico acrescenta volume diretamente. Com o ácido poli-L-láctico, parte importante da mudança vem da formação de colágeno. Também pode haver ganho de volume.',
- 'As primeiras mudanças podem levar várias semanas. O número de sessões depende do produto, da área e da resposta da pele. Fotografias em condições semelhantes ajudam a acompanhar a evolução.',
- 'Confirme qual produto será usado. Alguns exigem massagem depois da sessão. Peça à profissional que demonstre como e por quanto tempo fazê-la.',urgent,[2,5,4]],
- ['Microagulhamento','O que mais incomoda você na textura da pele?',
- 'Agulhas finas fazem pequenas perfurações controladas. Durante a recuperação, a pele produz colágeno. O procedimento pode suavizar algumas cicatrizes de acne, irregularidades de textura e linhas finas.',
- 'Serve para qualquer marca de acne?','Uma mancha plana e uma cicatriz com depressão são alterações diferentes. A avaliação identifica o tipo de marca e se há acne inflamada que precisa ser tratada antes da sessão.',
- 'As primeiras mudanças podem aparecer em algumas semanas. A pele continua se remodelando por meses e pode ser necessária mais de uma sessão.',
- 'Informe se já teve queloides ou herpes. A pele pode ficar sensível e avermelhada nos primeiros dias. Proteja a região do sol e confirme quando retomar maquiagem, ácidos e outros produtos.',
- 'Procure atendimento se houver piora da dor, secreção ou febre.',[6,7,8]]
+  [
+    "Toxina botulínica",
+    "As linhas aparecem quando você sorri ou levanta as sobrancelhas?",
+    "A toxina botulínica reduz por um tempo a força de contração de músculos escolhidos na avaliação. Isso pode suavizar linhas da testa, entre as sobrancelhas e ao redor dos olhos. Botox® é uma das marcas.",
+    "Vou continuar me expressando?",
+    "O grau de movimento depende dos pontos tratados e da dose. Na avaliação, mostre quais expressões quer preservar. Linhas que já aparecem com o rosto em repouso podem continuar visíveis.",
+    "O efeito aparece aos poucos nos primeiros dias e costuma durar cerca de três a quatro meses. A duração varia de pessoa para pessoa.",
+    "Se já fez aplicações, anote a data e, se souber, o produto usado. Mostre quais linhas aparecem quando você sorri, franze a testa ou levanta as sobrancelhas.",
+    "Ao lavar o rosto ou aplicar maquiagem, faça movimentos leves, sem pressionar ou esfregar os pontos tratados. Aguarde pelo menos duas horas antes de fazer exercícios intensos.",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "Preenchimento facial",
+    "Quer entender o que muda o contorno do seu rosto?",
+    "O ácido hialurônico é um gel que pode repor volume, dar projeção ao queixo ou suavizar alguns sulcos. A avaliação considera o rosto de frente, de perfil e em movimento.",
+    "Qual é a diferença para a toxina?",
+    "O preenchimento muda o volume ou o contorno da região. A toxina atua no movimento dos músculos. Por isso, duas linhas parecidas podem pedir cuidados diferentes.",
+    "Com ácido hialurônico, a mudança costuma ser visível logo após a aplicação. O inchaço pode alterar o contorno inicial. A revisão ajuda a avaliar o resultado depois que a região se acomoda.",
+    "Informe quais regiões já receberam preenchimento, quando e com qual produto. Se tiver o registro da aplicação anterior, leve-o à avaliação.",
+    "Evite apertar ou massagear a área, a menos que a profissional recomende. Deixe os exercícios intensos para o dia seguinte e siga as orientações sobre a limpeza da pele.",
+    [
+      2,
+      3,
+      4
+    ]
+  ],
+  [
+    "Preenchimento labial",
+    "Você quer mais definição, mais volume ou um pouco de cada?",
+    "Nos lábios, o ácido hialurônico pode destacar o contorno ou ajustar o volume. O planejamento considera o formato da boca e como os lábios se movimentam quando você fala e sorri.",
+    "Posso priorizar o desenho dos lábios?",
+    "Sim. Você pode pedir que o foco seja o contorno. Como o gel também ocupa espaço, converse sobre quanto volume gostaria de acrescentar e o que faz questão de preservar.",
+    "A mudança é visível logo após a aplicação, mas o inchaço dos primeiros dias pode deixar os lábios maiores do que ficarão depois. A revisão é o momento de comparar o resultado com o plano inicial.",
+    "Se costuma ter herpes labial, avise com antecedência. Caso apareça uma ferida nos lábios, fale com a profissional antes de ir à sessão.",
+    "Faça a higiene dos lábios com delicadeza. Evite apertar, massagear ou tentar ajustar o contorno em casa. Aguarde a revisão para avaliar o formato.",
+    [
+      2,
+      3,
+      4
+    ]
+  ],
+  [
+    "Bioestimuladores",
+    "Percebeu uma mudança gradual na firmeza da pele?",
+    "O colágeno é uma proteína que dá sustentação à pele. Alguns produtos injetáveis, como o ácido poli-L-láctico, estimulam o próprio organismo a produzir mais colágeno ao longo do tempo.",
+    "É a mesma coisa que preencher?",
+    "O gel de ácido hialurônico acrescenta volume diretamente. Com o ácido poli-L-láctico, parte importante da mudança vem da formação de colágeno. Também pode haver ganho de volume.",
+    "As primeiras mudanças podem levar várias semanas. O número de sessões depende do produto, da área e da resposta da pele. Fotografias em condições semelhantes ajudam a acompanhar a evolução.",
+    "Conte quais procedimentos já realizou na região e quando. Pergunte qual produto será usado e se você precisará massagear a área em casa.",
+    "A massagem depende do produto. Se for indicada, peça uma demonstração e anote quantas vezes por dia e por quantos dias deve fazê-la. Confirme quando retomar exercícios intensos.",
+    [
+      2,
+      5,
+      4
+    ]
+  ],
+  [
+    "Microagulhamento",
+    "O que mais incomoda você na textura da pele?",
+    "Agulhas finas fazem pequenas perfurações controladas. Durante a recuperação, a pele produz colágeno. O procedimento pode suavizar algumas cicatrizes de acne, irregularidades de textura e linhas finas.",
+    "Serve para qualquer marca de acne?",
+    "Uma mancha plana e uma cicatriz com depressão são alterações diferentes. A avaliação identifica o tipo de marca e se há acne inflamada que precisa ser tratada antes da sessão.",
+    "As primeiras mudanças podem aparecer em algumas semanas. A pele continua se remodelando por meses e pode ser necessária mais de uma sessão.",
+    "Proteja a pele do sol e informe quais ácidos ou retinoides usa. Confirme com antecedência se deve pausar algum produto e por quanto tempo.",
+    "Use os produtos de limpeza e hidratação indicados para a sua pele. Evite sol direto, aguarde pelo menos 24 horas para usar maquiagem e confirme quando retomar ácidos e esfoliantes.",
+    [
+      6,
+      7,
+      8
+    ]
+  ]
 ];
 const tabs=[...document.querySelectorAll('.topics button')];
 function guide(i){
  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
- const [name,question,intro,faq,answer,time,care,warning,sources]=topics[i];
+ const [name,question,intro,faq,answer,time,before,after,sources]=topics[i];
  const row=(q,a)=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>';
  el('reading').innerHTML='<div class="folio">'+pad(i+1)+' / 05 &nbsp; · &nbsp; '+name+'</div><h3>'+question+'</h3><p>'+intro+'</p>'+
- row(faq,answer)+row('Quando vou perceber a diferença?',time)+row('Como me preparar e cuidar da região?',care)+
- row('Orientações de segurança','Na avaliação, converse sobre riscos e alternativas. Informe alergias, medicamentos, gravidez ou amamentação. Não suspenda medicamentos por conta própria.</p><p>'+warning)+
+ row(faq,answer)+row('Quando vou perceber a diferença?',time)+row('Antes da sessão',before)+row('Depois da sessão',after)+
  '<details class="bibliography"><summary>Referências</summary>'+sources.map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+refs[k][1]+'">'+refs[k][0]+' ↗</a>').join('')+'</details>';
 }
 tabs.forEach((b,i)=>{b.textContent=topics[i][0];b.onclick=()=>guide(i)});
