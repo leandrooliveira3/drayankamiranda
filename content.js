@@ -7,12 +7,12 @@ function mountSite({profile,services,photos}){
  document.querySelectorAll('.brand span').forEach(span=>span.replaceChildren(profile[0],node('small',profile[1])));
  document.querySelectorAll('.brand').forEach(a=>a.setAttribute('aria-label',profile[0]+' — início'));
  one('#rodape .end span').textContent='© '+profile[0];
- document.title=profile[0]+' | Harmonização facial em BH e Ponte Nova';
+ document.title=profile[0]+' | Harmonização facial em Belo Horizonte e Ponte Nova';
  one('.bio h2').textContent=profile[0];one('.bio .tag').textContent=profile[1];
  one('.register').textContent=one('.signature p').textContent=profile[2];
  one('.hero img').src=imgSrc(profile[3]);one('.hero img').alt=profile[0];
  one('.hero p').textContent=profile[4];
- document.querySelectorAll('.bio>div:last-child p').forEach((p,i)=>p.textContent=profile[i+5]);
+ document.querySelectorAll('.bio-copy p').forEach((p,i)=>p.textContent=profile[i+5]);
  el("resultados").hidden=!photos.length;
  cases.splice(0,cases.length,...photos);index=Math.min(index,cases.length-1);slide(0);
  document.querySelectorAll('.arrow').forEach(b=>b.hidden=photos.length<2);

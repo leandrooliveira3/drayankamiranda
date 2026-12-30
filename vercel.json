@@ -27,6 +27,26 @@
     {
       "source": "/assets/testa.jpg",
       "destination": "https://drayankamiranda-galeria.vercel.app/testa.jpg"
+    },
+    {
+      "source": "/assets/mandibula.jpg",
+      "destination": "https://drayankamiranda-galeria.vercel.app/mandibula.jpg"
+    },
+    {
+      "source": "/assets/expressao.jpg",
+      "destination": "https://drayankamiranda-galeria.vercel.app/expressao.jpg"
+    },
+    {
+      "source": "/assets/olhar.jpg",
+      "destination": "https://drayankamiranda-galeria.vercel.app/olhar.jpg"
+    },
+    {
+      "source": "/assets/volume.jpg",
+      "destination": "https://drayankamiranda-galeria.vercel.app/volume.jpg"
+    },
+    {
+      "source": "/assets/consultorio.jpg",
+      "destination": "https://drayankamiranda-galeria.vercel.app/consultorio.jpg"
     }
   ],
   "headers": [
