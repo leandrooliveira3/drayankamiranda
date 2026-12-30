@@ -173,7 +173,7 @@ h3{font-size:24px;margin-bottom:16px}
 .book{padding:8px 12px}
 #case{margin:auto}
 }
-@media(max-width:370px){.brand svg{display:none}.grid button{height:38px;min-height:38px}}
+@media(max-width:370px){.brand svg{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .bio .register,.cities{font-size:14px;letter-spacing:.04em;margin-bottom:5px}
@@ -274,3 +274,42 @@ h3{font-size:24px;margin-bottom:16px}
 .bio-copy{border-top:1px solid var(--rule);margin-top:24px;padding-top:24px}
 .bio-copy p:first-child{font:24px/1.4 Georgia;color:var(--ink)}
 @media(max-width:760px){.bio .portrait{width:100%;max-width:360px}.bio h2{margin-bottom:18px}.bio-copy p:first-child{font-size:21px}}
+
+/* Telefones */
+@media(max-width:760px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .bar{height:70px;gap:5px}
+ .bar .brand{font-size:clamp(17px,4.9vw,22px);letter-spacing:-.045em;white-space:nowrap}
+ .bar .brand small{font-size:8px;letter-spacing:.14em}
+ .bar .brand svg{width:36px}
+ .book,.toggle,nav a{display:flex;align-items:center;justify-content:center;min-height:44px}
+ .toggle{flex:0 0 44px;margin-right:-6px}
+ .book{white-space:nowrap;padding:8px 11px}
+ nav.open{gap:4px;padding:8px 5% 18px}
+ nav a{justify-content:start;font-size:16px}
+ .hero .wrap{padding:clamp(220px,76vw,490px) 0 30px}
+ .hero img{mask-image:linear-gradient(black 44%,transparent 89%)}
+ .hero .copy{width:100%}
+ h1{font-size:clamp(40px,12.8vw,68px);margin:13px 0}
+ .hero p{margin:14px 0 19px;line-height:1.45;text-wrap:pretty}
+ .hero .cta,.confirm .cta{padding:14px 10px;gap:12px;font-size:16px}
+ .split{padding:44px 0;gap:24px}
+ h2{font-size:clamp(34px,10vw,44px);text-wrap:balance}
+ summary{font-size:clamp(20px,5.6vw,24px);gap:10px}
+ #caseName,#reading h3,summary,#guia .topics button{overflow-wrap:anywhere}
+ #agenda{padding:22px clamp(10px,3vw,18px)}
+ #agenda .choices{margin-inline:0}
+ #agenda .row{gap:4px}
+ .row button{flex:0 0 44px;height:44px}
+ .month{font-size:clamp(17px,5vw,20px)}
+ #other,#rodape a:not(.brand){min-height:44px}
+ #rodape .wrap{gap:26px}
+ #rodape .end{flex-wrap:wrap;row-gap:6px;padding-top:12px}
+ #rodape .end span{order:1;width:100%}
+}
+@media(max-width:760px) and (max-height:700px) and (orientation:portrait){
+ .hero .wrap{padding-top:69vw}
+ .hero img{mask-image:linear-gradient(black 40%,transparent 80%)}
+ h1{font-size:11.8vw;margin:9px 0}
+ .hero p{margin:10px 0 14px}
+}
